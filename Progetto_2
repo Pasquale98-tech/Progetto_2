@@ -1,0 +1,147 @@
+# Parte 1 – Variabili e Tipi di Dati
+# Definire le variabili necessarie per rappresentare:
+# Nome, cognome e codice fiscale di un paziente (stringhe)
+# Età e peso del paziente (interi e float)
+# Lista delle analisi effettuate (lista di stringhe)
+
+nome1 = "Mario"
+cognome1 = "Rossi"
+codice_fiscale1 = "RSSMRA80A01H501Z"
+eta1 = 45
+peso1 = 78.5
+analisi1 = ["emocromo", "glicemia", "colesterolo"]
+
+nome2 = "Laura"
+cognome2 = "Bianchi"
+codice_fiscale2 = "BNCLRA85B45F205X"
+eta2 = 38
+peso2 = 62.3
+analisi2 = ["glicemia", "colesterolo", "trigliceridi"]
+
+nome3 = "Giovanni"
+cognome3 = "Verdi"
+codice_fiscale3 = "VRDGVN70C10L219P"
+eta3 = 55
+peso3 = 85.0
+analisi3 = ["emocromo", "ferro", "glicemia"]
+
+# Parte 2 – Classi e OOP
+
+class Paziente:
+    def __init__(self, nome, cognome, codice_fiscale, eta, peso, analisi_effettuate):
+        self.nome = nome
+        self.cognome = cognome
+        self.codice_fiscale = codice_fiscale
+        self.eta = eta
+        self.peso = peso
+        self.analisi_effettuate = analisi_effettuate
+
+    def scheda_personale(self):
+        return (
+            f"Paziente: {self.nome} {self.cognome}\n"
+            f"CF: {self.codice_fiscale}\n"
+            f"Età: {self.eta} - Peso: {self.peso} kg\n"
+            f"Analisi: {self.analisi_effettuate}"
+        )
+
+class Medico:
+    def __init__(self, nome, cognome, specializzazione):
+        self.nome = nome
+        self.cognome = cognome
+        self.specializzazione = specializzazione
+
+    def visita_paziente(self, paziente):
+        print(f"Il medico {self.nome} {self.cognome} visita il paziente {paziente.nome} {paziente.cognome}")
+
+class Analisi:
+    def __init__(self, tipo, risultato):
+        self.tipo = tipo
+        self.risultato = risultato
+
+    def valuta(self):
+        if self.tipo == "glicemia":
+            return "Normale" if 70 <= self.risultato <= 100 else "Fuori norma"
+        elif self.tipo == "colesterolo":
+            return "Normale" if self.risultato < 200 else "Alto"
+        else:
+            return "Valutazione non disponibile"
+
+# Parte 3 – Uso di NumPy
+import numpy as np
+
+valori_glicemia = np.array([85, 90, 95, 88, 92, 100, 110, 78, 83, 97])
+print("Media:", np.mean(valori_glicemia))
+print("Massimo:", np.max(valori_glicemia))
+print("Minimo:", np.min(valori_glicemia))
+print("Deviazione standard:", np.std(valori_glicemia))
+
+# Parte 4 – Integrazione OOP + NumPy
+
+class Paziente:
+    def __init__(self, nome, cognome, codice_fiscale, eta, peso, analisi_effettuate, risultati_analisi):
+        self.nome = nome
+        self.cognome = cognome
+        self.codice_fiscale = codice_fiscale
+        self.eta = eta
+        self.peso = peso
+        self.analisi_effettuate = analisi_effettuate
+        self.risultati_analisi = np.array(risultati_analisi)
+
+    def scheda_personale(self):
+        return (
+            f"Paziente: {self.nome} {self.cognome}\n"
+            f"CF: {self.codice_fiscale}\n"
+            f"Età: {self.eta} - Peso: {self.peso} kg\n"
+            f"Analisi: {self.analisi_effettuate}"
+        )
+
+    def statistiche_analisi(self):
+        return {
+            "media": np.mean(self.risultati_analisi),
+            "min": np.min(self.risultati_analisi),
+            "max": np.max(self.risultati_analisi),
+            "deviazione_std": np.std(self.risultati_analisi)
+        }
+
+# Parte 5 – Applicazione completa
+
+m1 = Medico("Andrea", "Neri", "Cardiologia")
+m2 = Medico("Sara", "Fontana", "Endocrinologia")
+m3 = Medico("Paolo", "Galli", "Medicina Generale")
+medici = [m1, m2, m3]
+
+# Creazione pazienti
+p1 = Paziente("Mario", "Rossi", "RSSMRA80A01H501Z", 45, 78.5,
+              ["emocromo", "glicemia", "colesterolo"], [90, 95, 180])
+p2 = Paziente("Laura", "Bianchi", "BNCLRA85B45F205X", 38, 62.3,
+              ["glicemia", "colesterolo", "trigliceridi"], [85, 210, 150])
+p3 = Paziente("Giovanni", "Verdi", "VRDGVN70C10L219P", 55, 85.0,
+              ["emocromo", "ferro", "glicemia"], [88, 70, 102])
+p4 = Paziente("Anna", "Blu", "BLUNNA90D10F205Y", 34, 60.0,
+              ["glicemia", "colesterolo", "emocromo"], [92, 170, 14])
+p5 = Paziente("Luca", "Mori", "MORLCU75E22H501A", 49, 82.0,
+              ["glicemia", "ferro", "trigliceridi"], [105, 65, 140])
+pazienti = [p1, p2, p3, p4, p5]
+
+# Stampa schede pazienti
+print("\nSCHEDE PAZIENTI")
+for paziente in pazienti:
+    print("\n" + paziente.scheda_personale())
+
+# Visite mediche
+print("\nVISITE MEDICHE")
+medici[0].visita_paziente(p1)
+medici[1].visita_paziente(p2)
+medici[2].visita_paziente(p3)
+medici[0].visita_paziente(p4)
+medici[1].visita_paziente(p5)
+
+# Statistiche analisi
+print("\nSTATISTICHE ANALISI")
+for paziente in pazienti:
+    stats = paziente.statistiche_analisi()
+    print(f"\nStatistiche per {paziente.nome} {paziente.cognome}:")
+    print(f"Media: {stats['media']:.2f}")
+    print(f"Minimo: {stats['min']}")
+    print(f"Massimo: {stats['max']}")
+    print(f"Deviazione standard: {stats['deviazione_std']:.2f}")
